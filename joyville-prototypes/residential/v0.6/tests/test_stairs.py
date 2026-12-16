@@ -1,0 +1,10 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-webgl','--disable-dev-shm-usage'])
+ page=b.new_page(viewport={'width':1440,'height':1000}); errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_content(open('/mnt/data/3D_floorplan_v06.html').read().replace('requestAnimationFrame(frame);loadThree();','requestAnimationFrame(frame);'),wait_until='domcontentloaded');page.wait_for_timeout(1300)
+ print('errors',errors,flush=True); print(page.evaluate('v06Diagnostics.state'),flush=True)
+ page.click('[data-floor="1"]');page.wait_for_timeout(250);page.screenshot(path='/mnt/data/floorplan_v06_first_floor.png');page.click('[data-floor="0"]');page.wait_for_timeout(250);page.screenshot(path='/mnt/data/floorplan_v06_duplex.png');
+ page.click('#third');page.click('#stairAction');page.wait_for_timeout(100);print('entrance',page.evaluate('v06Diagnostics.state'),flush=True);page.click('#stairAction');page.wait_for_timeout(700);print('during',page.evaluate('v06Diagnostics.state'),flush=True);page.screenshot(path='/mnt/data/floorplan_v06_stairs.png');
+ page.keyboard.press('2');page.wait_for_timeout(100);st=page.evaluate('v06Diagnostics.state');print('switched',st,flush=True);assert st['actors'][0]['stair'];page.keyboard.press('1');
+ # step simulation to completion independent of browser rendering frame rate; actual first few steps above
+ page.evaluate('()=>{for(let i=0;i<400&&avatar.stair;i++)advanceStair(.045)}');page.wait_for_timeout(250);print('arrive 1',page.evaluate('v06Diagnostics.state'),flush=True);page.screenshot(path='/mnt/data/floorplan_v06_arrival.png');page.click('#stairAction');page.evaluate('()=>{for(let i=0;i<400&&avatar.stair;i++)advanceStair(.045)}');page.wait_for_timeout(250);print('arrive 2',page.evaluate('v06Diagnostics.state'),flush=True);assert page.evaluate('v06Diagnostics.state.actors[0].floor')==2;assert not errors,errors;b.close()

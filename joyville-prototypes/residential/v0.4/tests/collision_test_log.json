@@ -1,0 +1,94 @@
+{
+  "reach": [
+    {
+      "name": "休闲客厅",
+      "blocked": false,
+      "reachable": true
+    },
+    {
+      "name": "餐厅",
+      "blocked": false,
+      "reachable": true
+    },
+    {
+      "name": "卧室一",
+      "blocked": false,
+      "reachable": true
+    },
+    {
+      "name": "中央过道",
+      "blocked": false,
+      "reachable": true
+    },
+    {
+      "name": "楼梯间",
+      "blocked": false,
+      "reachable": true
+    },
+    {
+      "name": "卧室二",
+      "blocked": false,
+      "reachable": true
+    },
+    {
+      "name": "卧室三",
+      "blocked": false,
+      "reachable": true
+    },
+    {
+      "name": "阳台",
+      "blocked": false,
+      "reachable": true
+    },
+    {
+      "name": "起居厅",
+      "blocked": false,
+      "reachable": true
+    },
+    {
+      "name": "卫生间",
+      "blocked": false,
+      "reachable": true
+    }
+  ],
+  "tests": [
+    {
+      "name": "墙体",
+      "blocked": false,
+      "motion": "idle",
+      "final": [
+        550,
+        164
+      ]
+    },
+    {
+      "name": "沙发",
+      "blocked": false,
+      "motion": "idle",
+      "final": [
+        219,
+        292
+      ]
+    },
+    {
+      "name": "楼梯口",
+      "blocked": false,
+      "motion": "idle",
+      "final": [
+        623,
+        590
+      ]
+    },
+    {
+      "name": "床",
+      "blocked": false,
+      "motion": "idle",
+      "final": [
+        715,
+        1000
+      ]
+    }
+  ],
+  "boneMotion": 0.03621196746826172,
+  "boneCount": 17
+}

@@ -1,0 +1,3 @@
+ready {'engine': 'canvas', 'mode': 'first', 'chairs': 140, 'models': [['Idle', 'Walk', 'Run'], ['Idle', 'Walk', 'Run']]}
+move [-1.3, 0, 3.2] [-2.0215238097062143, 0, 4.056623249758627]
+errors []
