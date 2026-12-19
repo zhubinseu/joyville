@@ -1,0 +1,7 @@
+name = "joyville"
+compatibility_date = "2026-12-19"
+
+# Cloudflare Pages 纯静态站点
+# 部署命令：wrangler pages deploy joyville-prototypes --project-name joyville
+# 入口：joyville-prototypes/index.html（场景导航首页）
+pages_build_output_dir = "joyville-prototypes"
